@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0B0E" />
+  <meta
+    name="description"
+    content="Portfolio Profesional Muhammad Irpan — Data Entry & Data Analyst, Administration, Client Support, Content Writer, & AI Workflow."
+  />
+  <title>Muhammad Irpan — Portfolio</title>
+
+  <!-- Modern Typography (dengan fallback sistem yang aman jika offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       DECADE DIMENSION CURTAIN INTRO (Bisa di-skip / dimatikan di pengaturan)
+       ====================================================================== -->
+  <div id="decade-intro" class="decade-intro" aria-hidden="true">
+    <div class="curtain-bars">
+      <span class="curtain-bar"></span>
+      <span class="curtain-bar"></span>
+      <span class="curtain-bar"></span>
+      <span class="curtain-bar"></span>
+      <span class="curtain-bar"></span>
+      <span class="curtain-bar"></span>
+      <span class="curtain-bar"></span>
+    </div>
+    <div class="intro-core">
+      <div class="decade-barcode intro-barcode" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="intro-kicker">DIMENSION LINK // INITIALIZING</div>
+      <div class="intro-title" id="intro-name">MUHAMMAD IRPAN</div>
+      <div class="intro-sub">KAMEN RIDE • PORTFOLIO SYSTEM</div>
+    </div>
+    <button type="button" id="skip-intro-btn" class="intro-skip">Lewati Intro</button>
+  </div>
+
+  <!-- ======================================================================
+       DECADE DIMENSION TRANSITION SWEEP (Saat trigger Henshin / Form Switch)
+       ====================================================================== -->
+  <div id="dimension-sweep" class="dimension-sweep" aria-hidden="true">
+    <div class="sweep-slice"></div>
+    <div class="sweep-slice"></div>
+    <div class="sweep-slice"></div>
+    <div class="sweep-slice"></div>
+    <div class="sweep-slice"></div>
+    <div class="sweep-label" id="sweep-label">KAMEN RIDE</div>
+  </div>
+
+  <!-- Ambient Background Layers (GPU-friendly) -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       HEADER / NAVIGATION BAR
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Beranda Portfolio">
+        <span class="brand-barcode" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span class="brand-text">
+          <strong id="nav-brand-name">M. IRPAN</strong>
+          <small>PORTFOLIO // DCD</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <a href="#about" class="nav-link" data-section="about">Tentang</a>
+        <a href="#experience" class="nav-link" data-section="experience">Pengalaman</a>
+        <a href="#skills" class="nav-link" data-section="skills">Keahlian</a>
+        <a href="#roles" class="nav-link" data-section="roles">Target Posisi</a>
+        <a href="#projects" class="nav-link" data-section="projects">Sorotan</a>
+        <a href="#contact" class="nav-link" data-section="contact">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="fx-trigger-btn"
+          class="icon-pill-btn"
+          title="Putar Efek Dimensi Decade"
+          aria-label="Putar Efek Dimensi Decade"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="hide-xs">Dimension FX</span>
+        </button>
+
+        <button
+          type="button"
+          id="open-editor-btn"
+          class="btn-edit-trigger"
+          title="Edit & Custom Isi Portfolio (Ctrl+E)"
+          aria-label="Buka Editor Portfolio"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Edit Portfolio</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          aria-label="Buka Menu Navigasi"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Progress bar bergaya scanner orange -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scroll-progress"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span class="mono-tag">NAVIGASI // DCD</span>
+        <button type="button" id="mobile-drawer-close" class="close-circle-btn" aria-label="Tutup Menu">&times;</button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="#about" class="mobile-nav-link" data-section="about">01. Tentang &amp; Profil</a>
+        <a href="#experience" class="mobile-nav-link" data-section="experience">02. Pengalaman &amp; Pendidikan</a>
+        <a href="#skills" class="mobile-nav-link" data-section="skills">03. Keterampilan &amp; Tools</a>
+        <a href="#roles" class="mobile-nav-link" data-section="roles">04. Target Posisi Karier</a>
+        <a href="#projects" class="mobile-nav-link" data-section="projects">05. Sorotan Karya</a>
+        <a href="#contact" class="mobile-nav-link" data-section="contact">06. Hubungi Saya</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button type="button" id="mobile-open-editor" class="btn btn-primary btn-full">
+          Edit &amp; Custom Portfolio
+        </button>
+        <button type="button" id="mobile-print-btn" class="btn btn-ghost btn-full">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CONTENT
+       ====================================================================== -->
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal-item">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span id="hero-badge">Siap Bekerja Segera • Remote &amp; On-Site</span>
+          </div>
+
+          <div class="hero-kicker mono-tag">
+            <span>KAMEN RIDE // IDENTITY CARD</span>
+            <span class="kicker-line"></span>
+          </div>
+
+          <h1 class="hero-title" id="hero-name">Muhammad Irpan</h1>
+
+          <div class="hero-role-box" aria-live="polite">
+            <span class="role-prefix mono-tag">FORM &gt;</span>
+            <span class="role-dynamic" id="hero-dynamic-role">Data Entry &amp; Data Analyst</span>
+          </div>
+
+          <p class="hero-headline" id="hero-headline">
+            Data Entry &amp; Data Analyst | Administration | Client Support | Content Writer
+          </p>
+
+          <p class="hero-summary" id="hero-summary"></p>
+
+          <div class="hero-cta-group">
+            <a href="#contact" id="hero-wa-btn" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Hubungi via WhatsApp</span>
+            </a>
+            <a href="#roles" class="btn btn-secondary">
+              <span>Lihat Target Posisi</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" id="hero-print-btn" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              <span>Cetak CV</span>
+            </button>
+          </div>
+
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+
+        <!-- INTERACTIVE 3D DECADE RIDER CARD -->
+        <div class="hero-card-wrap reveal-item">
+          <div class="rider-card-stage" id="rider-card-stage">
+            <div class="rider-card-orbit" aria-hidden="true"></div>
+            <div class="rider-card" id="rider-card" tabindex="0" role="button" aria-label="Klik untuk membalik Rider Card identitas Muhammad Irpan">
+              <!-- FRONT FACE -->
+              <div class="rider-card-face rider-card-front">
+                <div class="card-foil" aria-hidden="true"></div>
+                <div class="card-scanline" aria-hidden="true"></div>
+
+                <div class="rider-card-header">
+                  <span class="card-serial mono-tag" id="card-serial">DCD-01 // IRPAN</span>
+                  <span class="card-status-chip">ACTIVE</span>
+                </div>
+
+                <div class="rider-card-body">
+                  <div class="card-barcode-rail left" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+
+                  <div class="rider-photo-frame">
+                    <img
+                      id="hero-photo"
+                      src="assets/profile.jpg"
+                      alt="Foto Profil Muhammad Irpan"
+                      loading="eager"
+                    />
+                    <div class="photo-corner tl"></div>
+                    <div class="photo-corner tr"></div>
+                    <div class="photo-corner bl"></div>
+                    <div class="photo-corner br"></div>
+                  </div>
+
+                  <div class="card-barcode-rail right" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <div class="rider-card-footer">
+                  <div class="card-name-plate">
+                    <span class="mono-tag card-kamen-tag">KAMEN RIDE</span>
+                    <strong id="card-name">MUHAMMAD IRPAN</strong>
+                    <small id="card-city">Samarinda, Kalimantan Timur</small>
+                  </div>
+                  <span class="card-flip-hint mono-tag">TAP / KLIK BALIK &#8635;</span>
+                </div>
+              </div>
+
+              <!-- BACK FACE -->
+              <div class="rider-card-face rider-card-back">
+                <div class="card-foil" aria-hidden="true"></div>
+                <div class="rider-card-header">
+                  <span class="card-serial mono-tag">DATA PROFILE // SPEC</span>
+                  <span class="card-status-chip">VERIFIED</span>
+                </div>
+
+                <div class="card-back-content">
+                  <div class="back-emblem" aria-hidden="true">
+                    <div class="decade-barcode small-barcode">
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+
+                  <div class="back-info-list" id="card-back-info"></div>
+
+                  <div class="back-actions">
+                    <a id="card-back-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                      WhatsApp
+                    </a>
+                    <a id="card-back-li" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                      LinkedIn
+                    </a>
+                  </div>
+                </div>
+
+                <div class="rider-card-footer">
+                  <span class="mono-tag card-kamen-tag">FINAL FORM READY</span>
+                  <span class="card-flip-hint mono-tag">KLIK KEMBALI &#8635;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="card-caption mono-tag">
+            Geser kursor di kartu (PC) atau ketuk kartu untuk efek <strong>Kamen Ride Flip</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & PREFERENCES SECTION -->
+    <section id="about" class="section" data-section-block="about">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <div class="section-kicker mono-tag">
+            <span class="decade-mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>01 // RINGKASAN &amp; PREFERENSI KARIER</span>
+          </div>
+          <h2 class="section-title">Tentang <span class="accent-text">Saya</span></h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="glass-card bento-wide reveal-item">
+            <div class="card-top-bar">
+              <span class="mono-tag">RINGKASAN PROFESIONAL</span>
+              <span class="card-dot"></span>
+            </div>
+            <p class="about-paragraph" id="about-summary"></p>
+            <div class="about-meta-row" id="about-meta-pills"></div>
+          </article>
+
+          <article class="glass-card reveal-item">
+            <div class="card-top-bar">
+              <span class="mono-tag">PREFERENSI KERJA</span>
+              <span class="card-dot"></span>
+            </div>
+            <h3 class="mini-card-title">Fleksibel Remote &amp; Kantor</h3>
+            <p class="muted-text" id="about-work-pref"></p>
+          </article>
+
+          <article class="glass-card reveal-item">
+            <div class="card-top-bar">
+              <span class="mono-tag">KETERSEDIAAN</span>
+              <span class="card-dot"></span>
+            </div>
+            <h3 class="mini-card-title">Siap Bergabung</h3>
+            <p class="muted-text" id="about-availability"></p>
+          </article>
+
+          <article class="glass-card reveal-item">
+            <div class="card-top-bar">
+              <span class="mono-tag">BAHASA</span>
+              <span class="card-dot"></span>
+            </div>
+            <div class="language-list" id="language-list"></div>
+          </article>
+
+          <article class="glass-card bento-wide reveal-item">
+            <div class="card-top-bar">
+              <span class="mono-tag">HOBI &amp; MINAT</span>
+              <span class="card-dot"></span>
+            </div>
+            <div class="tag-cloud" id="hobby-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION SECTION -->
+    <section id="experience" class="section" data-section-block="experience">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <div class="section-kicker mono-tag">
+            <span class="decade-mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>02 // REKAM JEJAK &amp; PENDIDIKAN</span>
+          </div>
+          <h2 class="section-title">Pengalaman &amp; <span class="accent-text">Pendidikan</span></h2>
+        </div>
+
+        <div class="exp-edu-layout">
+          <div class="exp-column">
+            <h3 class="sub-heading mono-tag">PENGALAMAN ORGANISASI &amp; AKTIVITAS</h3>
+            <div class="timeline-deck" id="experience-list"></div>
+          </div>
+
+          <div class="edu-column">
+            <h3 class="sub-heading mono-tag">PENDIDIKAN</h3>
+            <div class="edu-stack" id="education-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION ("FORM RIDE DECK") -->
+    <section id="skills" class="section" data-section-block="skills">
+      <div class="container">
+        <div class="section-head section-head-row reveal-item">
+          <div>
+            <div class="section-kicker mono-tag">
+              <span class="decade-mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>03 // FORM RIDE SKILL DECK</span>
+            </div>
+            <h2 class="section-title">Keterampilan &amp; <span class="accent-text">Keahlian</span></h2>
+          </div>
+
+          <div class="skill-tabs" id="skill-tabs" role="tablist" aria-label="Filter Kategori Keahlian"></div>
+        </div>
+
+        <div class="skill-cards-grid" id="skill-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- TARGET ROLES SECTION ("DIMENSION POSITION CARDS") -->
+    <section id="roles" class="section" data-section-block="roles">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <div class="section-kicker mono-tag">
+            <span class="decade-mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>04 // TARGET POSISI KARIER</span>
+          </div>
+          <h2 class="section-title">Posisi yang <span class="accent-text">Saya Tuju</span></h2>
+          <p class="section-desc">
+            Klik kartu posisi mana saja untuk langsung terhubung dengan saya melalui WhatsApp dengan pesan otomatis sesuai posisi tersebut.
+          </p>
+        </div>
+
+        <div class="roles-grid" id="roles-grid"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS / HIGHLIGHTS SECTION -->
+    <section id="projects" class="section" data-section-block="projects">
+      <div class="container">
+        <div class="section-head section-head-row reveal-item">
+          <div>
+            <div class="section-kicker mono-tag">
+              <span class="decade-mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>05 // SOROTAN KARYA &amp; KONTRIBUSI</span>
+            </div>
+            <h2 class="section-title">Arsip <span class="accent-text">Portofolio</span></h2>
+          </div>
+          <button type="button" id="quick-add-project-btn" class="btn btn-ghost btn-sm">
+            + Tambah Karya Baru
+          </button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section contact-section" data-section-block="contact">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <div class="section-kicker mono-tag">
+            <span class="decade-mini-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>06 // KOMUNIKASI LANGSUNG</span>
+          </div>
+          <h2 class="section-title">Mari <span class="accent-text">Berkolaborasi</span></h2>
+          <p class="section-desc">
+            Terbuka untuk peluang Full-Time, Part-Time, maupun Proyek Lepas (Freelance) secara Remote maupun Penempatan Kantor.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards" id="contact-cards"></div>
+
+          <form id="quick-contact-form" class="glass-card contact-form reveal-item">
+            <div class="card-top-bar">
+              <span class="mono-tag">KIRIM PESAN CEPAT</span>
+              <span class="card-dot"></span>
+            </div>
+            <div class="form-group">
+              <label for="sender-name">Nama / Perusahaan</label>
+              <input type="text" id="sender-name" placeholder="Contoh: Budi — HRD PT Maju Jaya" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-role">Posisi / Keperluan</label>
+              <input type="text" id="sender-role" placeholder="Contoh: Data Entry / Admin Staff / Freelance" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-msg">Pesan Singkat</label>
+              <textarea id="sender-msg" rows="4" placeholder="Tulis detail singkat tawaran kerja atau kolaborasi..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" data-channel="whatsapp" class="btn btn-primary">
+                Kirim ke WhatsApp
+              </button>
+              <button type="button" id="send-email-btn" class="btn btn-secondary">
+                Kirim via Email
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="decade-barcode footer-barcode" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <strong id="footer-name">Muhammad Irpan</strong>
+          <p class="muted-text small-text">Curriculum Vitae &amp; Digital Portfolio</p>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="footer-editor-btn" class="footer-link-btn">Edit Konten</button>
+        <button type="button" id="footer-print-btn" class="footer-link-btn">Cetak CV</button>
+        <a href="#top" class="footer-link-btn">Kembali ke Atas &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       BUILT-IN VISUAL PORTFOLIO EDITOR / CUSTOMIZER MODAL
+       ====================================================================== -->
+  <div id="editor-modal" class="editor-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="editor-backdrop" id="editor-backdrop"></div>
+    <div class="editor-sheet">
+      <div class="editor-header">
+        <div>
+          <span class="mono-tag accent-text">DECADE CUSTOMIZER // LIVE EDITOR</span>
+          <h2 id="editor-title">Edit &amp; Custom Portfolio</h2>
+        </div>
+        <button type="button" id="close-editor-btn" class="close-circle-btn" aria-label="Tutup Editor">&times;</button>
+      </div>
+
+      <div class="editor-banner" id="editor-status-banner">
+        Perubahan otomatis tampil langsung &amp; tersimpan di browser ini. Untuk menyimpan permanen ke semua perangkat/hosting, klik tab <strong>Simpan &amp; Export</strong> lalu download <code>portfolio-data.js</code>.
+      </div>
+
+      <div class="editor-tabs" role="tablist">
+        <button type="button" class="editor-tab active" data-tab="profile">Profil &amp; Tema</button>
+        <button type="button" class="editor-tab" data-tab="experience">Pengalaman &amp; Edu</button>
+        <button type="button" class="editor-tab" data-tab="skills">Keahlian &amp; Role</button>
+        <button type="button" class="editor-tab" data-tab="projects">Proyek / Karya</button>
+        <button type="button" class="editor-tab" data-tab="export">Simpan &amp; Export</button>
+      </div>
+
+      <div class="editor-body" id="editor-body">
+        <!-- Diisi secara dinamis oleh js/editor.js -->
+      </div>
+
+      <div class="editor-footer">
+        <button type="button" id="editor-download-quick" class="btn btn-secondary btn-sm">
+          Download portfolio-data.js
+        </button>
+        <button type="button" id="editor-apply-close" class="btn btn-primary btn-sm">
+          Selesai &amp; Terapkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification ala Ride Card Alert -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts: Urutan penting (data dulu, lalu app & editor) -->
+  <script src="data/portfolio-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>
