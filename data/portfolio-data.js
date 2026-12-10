@@ -114,8 +114,8 @@ window.PORTFOLIO_DATA = {
   education: [
     {
       id: "edu-1",
-      school: "SMA «nama sekolah» Marang Kayu",
-      major: "—",
+      school: "SMA Marang Kayu",
+      major: "",
       period: "Lulus 2020",
       description:
         "Menyelesaikan pendidikan menengah atas dengan dasar berpikir logis dan kemampuan belajar mandiri yang mendukung pekerjaan administrasi dan pengolahan data."
