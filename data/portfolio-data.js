@@ -76,8 +76,8 @@ window.PORTFOLIO_DATA = {
       id: "exp-1",
       code: "RIDE-01",
       role: "Dukungan Klien (Relawan) — Proyek Porting Gim",
-      organization: "«nama komunitas» — Kegiatan Komunitas Daring",
-      period: "«tahun»",
+      organization: "Kegiatan Komunitas Daring",
+      period: "",
       type: "Aktivitas Komunitas",
       highlights: [
         "Menangani pertanyaan, kendala teknis, serta masukan dari pengguna terkait proses dan hasil porting gim secara responsif dan komunikatif.",
@@ -88,8 +88,8 @@ window.PORTFOLIO_DATA = {
       id: "exp-2",
       code: "RIDE-02",
       role: "Admin (Relawan) — Turnamen Gim Daring",
-      organization: "«nama komunitas» — Kegiatan Komunitas Daring",
-      period: "«tahun»",
+      organization: "Kegiatan Komunitas Daring",
+      period: "",
       type: "Aktivitas Komunitas",
       highlights: [
         "Mengelola pendaftaran peserta, pencatatan jadwal pertandingan, serta rekapitulasi data skor dan hasil turnamen secara akurat.",
@@ -101,7 +101,7 @@ window.PORTFOLIO_DATA = {
       code: "RIDE-03",
       role: "Anggota OSIS",
       organization: "SMP N 2 Muara Muntai",
-      period: "«tahun»",
+      period: "",
       type: "Organisasi Sekolah",
       highlights: [
         "Berpartisipasi aktif dalam perencanaan, koordinasi, dan pelaksanaan berbagai program kerja serta kegiatan kesiswaan sekolah.",
