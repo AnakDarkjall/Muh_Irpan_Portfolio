@@ -25,6 +25,21 @@ Website portfolio ini dibuat dengan **HTML, CSS, dan JavaScript murni** (tanpa p
 
 ---
 
+## Mode Admin — Tombol "Edit Portfolio" Disembunyikan dari Pengunjung
+
+Secara default, tombol **Edit Portfolio** dan pintasan **Ctrl + E** tidak muncul di website supaya tampilannya tetap profesional untuk rekruter. Untuk memunculkannya **khusus untuk Anda**:
+
+1. Buka website dengan menambahkan `?admin=1` di akhir alamat:
+   - Lokal: `index.html?admin=1`
+   - Online: `https://<alamat-situs-anda>/?admin=1`
+2. Mode admin akan aktif, tombol **Edit Portfolio** (dan `Ctrl + E`) muncul kembali.
+3. Status ini tersimpan di browser Anda, jadi kunjungan berikutnya tetap terbuka otomatis.
+4. Untuk mematikan lagi: buka dengan `?admin=0`.
+
+> Catatan: ini hanya **menyembunyikan** tombol (bukan sistem keamanan sungguhan). Siapa pun yang tahu `?admin=1` bisa membuka editor, tetapi perubahan mereka hanya berlaku di browser mereka sendiri dan **tidak mengubah website asli**.
+
+---
+
 ## Cara 1: Edit Langsung di Website (PALING MUDAH — Tanpa Coding!)
 
 1. Buka file `index.html` di browser Anda (PC atau HP).

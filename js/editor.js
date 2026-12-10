@@ -1040,6 +1040,7 @@
   }
 
   function open(tabName = "profile") {
+    if (!window.PORTFOLIO_ADMIN) return;
     if (!modalEl) return;
     activeTab = tabName;
     renderActiveTab();
@@ -1083,6 +1084,7 @@
     // Keyboard shortcuts: Ctrl+E buka editor, Escape tutup editor
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "e") {
+        if (!window.PORTFOLIO_ADMIN) return;
         e.preventDefault();
         if (modalEl?.classList.contains("is-open")) close();
         else open("profile");

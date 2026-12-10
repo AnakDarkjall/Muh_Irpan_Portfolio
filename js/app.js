@@ -16,6 +16,36 @@
   let revealObserver = null;
   let sweepTimerId = null;
 
+  // ---------- Hidden Admin Mode (Editor hanya untuk pemilik) ----------
+  const ADMIN_KEY = "irpan_portfolio_admin";
+
+  function initAdminMode() {
+    const params = new URLSearchParams(window.location.search);
+    const req = params.get("admin");
+    const hashReq = window.location.hash || "";
+    let enabled = false;
+
+    if (req === "1" || hashReq === "#admin" || hashReq.includes("admin=1")) {
+      enabled = true;
+      try { localStorage.setItem(ADMIN_KEY, "1"); } catch (err) {}
+    } else if (req === "0") {
+      enabled = false;
+      try { localStorage.removeItem(ADMIN_KEY); } catch (err) {}
+    } else {
+      try { enabled = localStorage.getItem(ADMIN_KEY) === "1"; } catch (err) { enabled = false; }
+    }
+
+    window.PORTFOLIO_ADMIN = enabled;
+
+    if (enabled) {
+      document.body.classList.add("is-admin");
+      document.querySelectorAll(".admin-only").forEach((el) => el.classList.remove("admin-only"));
+    }
+  }
+
+  // Aktifkan lebih awal agar tombol editor tampil/menghilang sebelum render.
+  initAdminMode();
+
   // ---------- Utility Helpers ----------
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));

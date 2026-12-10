@@ -38,6 +38,14 @@
   --header-h: 72px;
 }
 
+/* ---------------------------------------------------------------------------
+   ADMIN-ONLY CONTROLS — Tombol editor disembunyikan dari pengunjung.
+   Muncul hanya saat mode admin aktif (?admin=1). Lihat js/app.js.
+   --------------------------------------------------------------------------- */
+.admin-only {
+  display: none !important;
+}
+
 /* Reset & Base */
 *,
 *::before,
