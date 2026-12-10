@@ -37,23 +37,20 @@ window.PORTFOLIO_DATA = {
     name: "Muhammad Irpan",
     shortName: "M. IRPAN",
     badgeText: "Siap Bekerja Segera • Remote & On-Site",
-    headline: "Data Entry & Data Analyst | Administration | Client Support | Content Writer",
+    headline: "Data Entry | Administrasi & Pengarsipan | Dukungan Klien — Entry Level",
     // Daftar role yang berganti animasi ala "Kamen Ride" di bagian Hero
     rotatingRoles: [
-      "Data Entry & Data Analyst",
-      "Administration & Archiving",
-      "Client Support Specialist",
-      "Content Writer & Copywriter",
-      "AI Prompting & Digital Operations"
+      "Data Entry Operator",
+      "Admin Staff / Back Office",
+      "Dukungan Klien (Customer Support)"
     ],
     photo: "assets/profile.jpg",
     summary:
-      "Lulusan SMA Sederajat Marang Kayu dengan peminatan Ekonomi dan Ilmu Komputer yang memiliki ketelitian tinggi dalam administrasi, pengarsipan, pengolahan data, serta layanan dukungan klien. Berpengalaman sebagai Admin komunitas turnamen daring, Client Support pada proyek porting gim, serta aktif berorganisasi di OSIS. Terampil memanfaatkan teknologi kecerdasan buatan (AI Prompting & AI Tools) serta perangkat desain grafis untuk menunjang produktivitas kerja jarak jauh (remote) maupun operasional kantor.",
+      "Lulusan SMA tahun 2020 dengan ketelitian tinggi pada entri data, pengarsipan, dan administrasi. Aktif dalam kegiatan komunitas: membantu dukungan pengguna pada proyek porting gim dan menjadi admin turnamen gim daring, serta pernah aktif di OSIS. Terbiasa menggunakan Microsoft Excel/Google Sheets untuk mengolah dan merapikan data, tools AI (AI prompting) untuk menunjang pekerjaan, serta Canva/Photoshop untuk desain sederhana. Terbuka untuk posisi entry-level di bidang data entry dan administrasi, baik remote maupun kantor.",
     quickStats: [
-      { value: "10+", label: "Target Peran Karier" },
-      { value: "AI+", label: "Workflow & Prompting" },
-      { value: "Remote", label: "& Penempatan Kantor" },
-      { value: "100%", label: "Siap Mulai Segera" }
+      { value: "2020", label: "Lulusan SMA" },
+      { value: "Excel / Sheets", label: "Pengolahan Data Dasar" },
+      { value: "Remote", label: "& Penempatan Kantor" }
     ]
   },
 
@@ -68,20 +65,20 @@ window.PORTFOLIO_DATA = {
       "Gg. Cinta Damai 17, Dadi Mulya, Kec. Samarinda Ulu, Kota Samarinda, Kalimantan Timur 75243",
     cityShort: "Samarinda, Kalimantan Timur",
     workPreference:
-      "Kerja Jarak Jauh (Remote) maupun Penempatan Kantor (Samarinda, Jakarta Pusat, Pontianak, dan sekitarnya)",
+      "Kerja Jarak Jauh (Remote) maupun Penempatan Kantor di Samarinda dan sekitarnya",
     availability:
       "Siap mulai bekerja segera (Full-Time, Part-Time, maupun Proyek Lepas / Freelance)"
   },
 
-  // Pengalaman Organisasi & Aktivitas
+  // Pengalaman Organisasi & Aktivitas (Kegiatan Komunitas & Kegiatan Sekolah)
   experiences: [
     {
       id: "exp-1",
       code: "RIDE-01",
-      role: "Client Support — Porting Games",
-      organization: "Layanan Dukungan Pengguna & Teknis",
-      period: "Aktivitas & Proyek",
-      type: "Technical Support",
+      role: "Dukungan Klien (Relawan) — Proyek Porting Gim",
+      organization: "«nama komunitas» — Kegiatan Komunitas Daring",
+      period: "«tahun»",
+      type: "Aktivitas Komunitas",
       highlights: [
         "Menangani pertanyaan, kendala teknis, serta masukan dari pengguna terkait proses dan hasil porting gim secara responsif dan komunikatif.",
         "Mendokumentasikan laporan kendala pengguna secara terstruktur untuk membantu evaluasi kualitas produk."
@@ -90,10 +87,10 @@ window.PORTFOLIO_DATA = {
     {
       id: "exp-2",
       code: "RIDE-02",
-      role: "Admin — Turnamen Games Online",
-      organization: "Administrasi & Koordinasi Acara Daring",
-      period: "Komunitas Daring",
-      type: "Administration",
+      role: "Admin (Relawan) — Turnamen Gim Daring",
+      organization: "«nama komunitas» — Kegiatan Komunitas Daring",
+      period: "«tahun»",
+      type: "Aktivitas Komunitas",
       highlights: [
         "Mengelola pendaftaran peserta, pencatatan jadwal pertandingan, serta rekapitulasi data skor dan hasil turnamen secara akurat.",
         "Berkoordinasi dengan peserta guna memastikan kelancaran pelaksanaan pertandingan dan kepatuhan terhadap aturan kompetisi."
@@ -102,10 +99,10 @@ window.PORTFOLIO_DATA = {
     {
       id: "exp-3",
       code: "RIDE-03",
-      role: "Anggota — Organisasi Siswa Intra Sekolah (OSIS)",
+      role: "Anggota OSIS",
       organization: "SMP N 2 Muara Muntai",
-      period: "Organisasi Sekolah",
-      type: "Organization",
+      period: "«tahun»",
+      type: "Organisasi Sekolah",
       highlights: [
         "Berpartisipasi aktif dalam perencanaan, koordinasi, dan pelaksanaan berbagai program kerja serta kegiatan kesiswaan sekolah.",
         "Membantu tugas administratif, pengarsipan dokumen kegiatan, dan komunikasi antaranggota tim."
@@ -117,46 +114,38 @@ window.PORTFOLIO_DATA = {
   education: [
     {
       id: "edu-1",
-      school: "SMA Sederajat Marang Kayu",
-      major: "Jurusan / Peminatan: Ekonomi, Ilmu Komputer",
-      period: "Lulusan SMA Sederajat",
+      school: "SMA «nama sekolah» Marang Kayu",
+      major: "—",
+      period: "Lulus 2020",
       description:
-        "Memiliki dasar kuat pada logika komputasi, pengolahan data, serta pemahaman prinsip ekonomi dan administrasi."
+        "Menyelesaikan pendidikan menengah atas dengan dasar berpikir logis dan kemampuan belajar mandiri yang mendukung pekerjaan administrasi dan pengolahan data."
     }
   ],
 
   // Kategori Keterampilan (Skills)
   skillCategories: [
     {
-      id: "teknis-ai",
-      title: "Keterampilan Teknis & AI",
+      id: "data-admin",
+      title: "Data & Administrasi",
       cardCode: "FORM-01",
-      subtitle: "Data, AI Tools, Administrasi, Konten & Kreatif",
+      subtitle: "Entri Data, Spreadsheet & Pengarsipan",
       items: [
-        "AI Prompting",
-        "AI & Machine Learning Tools",
         "Data Entry & Data Cleaning",
-        "Pengolahan Spreadsheet (Microsoft Excel / Google Sheets)",
-        "Administration and Archiving",
-        "Penulisan Konten & Copywriting",
-        "Dasar Pemrograman (Coding)",
-        "Pengembangan Gim (Game Development) & Porting",
-        "3D Modeling",
-        "Penyuntingan Foto & Desain Grafis (Adobe Photoshop, Canva)"
+        "Microsoft Excel / Google Sheets (dasar)",
+        "Administrasi & Pengarsipan Dokumen",
+        "Manajemen Dokumen Digital & Cloud Storage"
       ]
     },
     {
-      id: "software",
-      title: "Perangkat Lunak & Kolaborasi",
+      id: "ai-desain",
+      title: "AI & Desain (Dasar)",
       cardCode: "FORM-02",
-      subtitle: "Tools Produktivitas, Cloud & Komunikasi Remote",
+      subtitle: "Tools Pendukung Produktivitas",
       items: [
-        "Microsoft Office (Word, Excel, PowerPoint)",
-        "Google Workspace (Docs, Sheets, Drive, Forms)",
-        "Perangkat Lunak 3D & Game Engine",
-        "Discord",
-        "Telegram",
-        "Manajemen Dokumen Digital & Cloud Storage"
+        "AI Prompting (ChatGPT & sejenisnya)",
+        "Desain Grafis Dasar (Canva, Adobe Photoshop)",
+        "Dasar Pemrograman (Coding)",
+        "3D Modeling (dasar)"
       ]
     },
     {
@@ -165,13 +154,12 @@ window.PORTFOLIO_DATA = {
       cardCode: "FORM-03",
       subtitle: "Ketelitian, Komunikasi & Kedisiplinan Kerja",
       items: [
-        "Berpikir Kreatif (Creative Thinking)",
-        "Berpikir Analitis & Pemecahan Masalah",
         "Ketelitian Tinggi (Attention to Detail)",
-        "Manajemen Waktu & Kedisiplinan Kerja Remote",
+        "Manajemen Waktu & Disiplin Kerja Remote",
         "Komunikasi Layanan Klien",
         "Adaptabilitas Teknologi",
-        "Kerja Sama Tim"
+        "Kerja Sama Tim",
+        "Berpikir Analitis & Pemecahan Masalah"
       ]
     }
   ],
@@ -192,9 +180,9 @@ window.PORTFOLIO_DATA = {
 
   // Hobi & Minat
   hobbies: [
-    "Pengembangan Gim (Game Development)",
-    "3D Modeling",
-    "Pemrograman (Coding)",
+    "Menggambar & Desain",
+    "3D Modeling (hobi)",
+    "Bermain Gim",
     "Fotografi",
     "Membaca Buku",
     "Olahraga",
@@ -205,53 +193,13 @@ window.PORTFOLIO_DATA = {
   targetRoles: [
     {
       code: "POS-01",
-      title: "Data Entry & Data Entry Administrator",
+      title: "Data Entry / Data Entry Clerk",
       category: "Data & Administrasi"
     },
     {
       code: "POS-02",
-      title: "Data Analyst",
-      category: "Analisis Data"
-    },
-    {
-      code: "POS-03",
-      title: "Product Data Analyst",
-      category: "Analisis Data"
-    },
-    {
-      code: "POS-04",
-      title: "Business & Market Researcher",
-      category: "Riset & Strategi"
-    },
-    {
-      code: "POS-05",
-      title: "Admin Staff / Back Office Administrator",
+      title: "Admin Staff / Back Office",
       category: "Administrasi"
-    },
-    {
-      code: "POS-06",
-      title: "Document Controller & Records Management Officer",
-      category: "Pengarsipan"
-    },
-    {
-      code: "POS-07",
-      title: "Sales Admin & Sales Support",
-      category: "Operasional & Sales"
-    },
-    {
-      code: "POS-08",
-      title: "Customer Success & Community Partnership Officer",
-      category: "Layanan Klien"
-    },
-    {
-      code: "POS-09",
-      title: "Personal Assistant (PA)",
-      category: "Dukungan Eksekutif"
-    },
-    {
-      code: "POS-10",
-      title: "Content Writer & Copywriter",
-      category: "Konten & Kreatif"
     }
   ],
 
@@ -262,30 +210,30 @@ window.PORTFOLIO_DATA = {
       id: "proj-1",
       code: "ARCHIVE-01",
       title: "Dokumentasi & Layanan Teknis Porting Gim",
-      category: "Client Support & QA Log",
+      category: "Kegiatan Komunitas — Dukungan Pengguna",
       description:
-        "Penanganan dukungan pengguna secara responsif serta penyusunan dokumentasi laporan bug dan masukan pemain secara terstruktur untuk evaluasi kualitas porting gim.",
-      tags: ["Client Support", "Issue Tracking", "Game Porting", "Komunikasi"],
+        "Kegiatan relawan menangani pertanyaan dan kendala pengguna serta menyusun dokumentasi laporan bug dan masukan pemain secara terstruktur untuk membantu evaluasi kualitas porting gim.",
+      tags: ["Dukungan Pengguna", "Pencatatan Laporan", "Komunikasi"],
       link: ""
     },
     {
       id: "proj-2",
       code: "ARCHIVE-02",
-      title: "Sistem Administrasi & Rekapitulasi Turnamen Daring",
-      category: "Data Management & Operations",
+      title: "Administrasi & Rekapitulasi Turnamen Daring",
+      category: "Kegiatan Komunitas — Administrasi Data",
       description:
-        "Pengelolaan database pendaftaran peserta, penjadwalan bracket pertandingan, serta pencatatan dan validasi rekapitulasi skor turnamen komunitas secara akurat.",
-      tags: ["Spreadsheet", "Data Entry", "Koordinasi", "Discord / Telegram"],
+        "Kegiatan relawan mengelola data pendaftaran peserta, penjadwalan bracket pertandingan, serta pencatatan dan validasi rekapitulasi skor turnamen komunitas secara akurat.",
+      tags: ["Spreadsheet", "Data Entry", "Koordinasi"],
       link: ""
     },
     {
       id: "proj-3",
       code: "ARCHIVE-03",
-      title: "Produktivitas AI Prompting, Konten & Desain Visual",
-      category: "AI Workflow & Creative",
+      title: "Produktivitas dengan AI & Desain Grafis",
+      category: "AI & Creative",
       description:
-        "Pemanfaatan AI & Machine Learning tools untuk riset, penulisan konten/copywriting, serta penyuntingan aset grafis (Photoshop, Canva) dan eksplorasi 3D Modeling.",
-      tags: ["AI Prompting", "Copywriting", "Photoshop & Canva", "3D Modeling"],
+        "Pemanfaatan tools AI (AI prompting) untuk membantu riset dan pekerjaan harian, serta penyuntingan aset grafis (Photoshop, Canva) dan eksplorasi dasar 3D Modeling.",
+      tags: ["AI Prompting", "Photoshop & Canva", "3D Modeling"],
       link: ""
     }
   ]
