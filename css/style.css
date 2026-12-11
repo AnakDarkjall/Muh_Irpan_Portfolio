@@ -2607,77 +2607,137 @@ body.fx-reduced .pulse-dot {
 }
 
 /* ============================================================================
-   PRINT STYLESHEET (Saat tombol "Cetak CV" / Ctrl+P ditekan)
+   DOKUMEN CV KHUSUS CETAK (Dibuat oleh app.js ke dalam #cv-print)
+   Di layar disembunyikan; saat mencetak, HANYA dokumen ini yang tercetak.
    ============================================================================ */
+.cv-print {
+  display: none;
+}
+
 @media print {
-  body {
-    background: #fff !important;
-    color: #111 !important;
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
   }
 
-  .site-header,
-  .decade-intro,
-  .dimension-sweep,
-  .bg-grid,
-  .bg-glow,
-  .hero-cta-group,
-  .card-flip-hint,
-  .card-caption,
-  .rider-card-orbit,
-  .card-scanline,
-  .skill-tabs,
-  .contact-form,
-  .site-footer,
-  .editor-modal,
-  .mobile-drawer,
-  .toast-container,
-  #quick-add-project-btn {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  /* Sembunyikan seluruh situs, tampilkan hanya dokumen CV */
+  body > *:not(#cv-print) {
     display: none !important;
   }
 
-  .reveal-item {
-    opacity: 1 !important;
-    transform: none !important;
+  #cv-print {
+    display: block !important;
   }
 
-  .section,
-  .hero-section {
-    padding: 1rem 0 !important;
-  }
-
-  .glass-card,
-  .exp-card,
-  .edu-card,
-  .skill-deck-card,
-  .role-card,
-  .project-card,
-  .contact-item-card,
-  .stat-tile,
-  .rider-card-face {
-    background: #fff !important;
+  #cv-print,
+  #cv-print * {
+    font-family: "Segoe UI", Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif !important;
     color: #111 !important;
-    border: 1px solid #d1d5db !important;
-    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  .hero-title,
-  .section-title,
-  .exp-role,
-  .edu-school,
-  .skill-card-title,
-  .role-title,
-  .project-title,
-  .contact-value,
-  .stat-value,
-  .card-name-plate strong {
-    color: #111 !important;
+  #cv-print .cv-head {
+    border-bottom: 2px solid #111;
+    padding-bottom: 6px;
+    margin-bottom: 9px;
   }
 
-  .muted-text,
-  .hero-summary,
-  .about-paragraph,
-  .exp-list li,
-  .project-desc {
-    color: #374151 !important;
+  #cv-print .cv-name {
+    font-size: 21pt;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    margin: 0 0 2px;
+  }
+
+  #cv-print .cv-headline {
+    font-size: 10.5pt;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  #cv-print .cv-contacts {
+    font-size: 9.5pt;
+    margin: 0;
+  }
+
+  #cv-print .cv-sep {
+    color: #888 !important;
+    margin: 0 6px;
+  }
+
+  #cv-print .cv-section {
+    margin: 0 0 8px;
+  }
+
+  #cv-print .cv-h2 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    border-bottom: 1px solid #9ca3af;
+    padding-bottom: 3px;
+    margin: 0 0 5px;
+    break-after: avoid;
+  }
+
+  #cv-print .cv-para {
+    font-size: 10pt;
+    line-height: 1.35;
+    margin: 0 0 2px;
+    text-align: justify;
+  }
+
+  #cv-print .cv-skill-line {
+    font-size: 10pt;
+    line-height: 1.38;
+    margin: 0 0 2px;
+  }
+
+  #cv-print .cv-entry {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+
+  #cv-print .cv-entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  #cv-print .cv-entry-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+
+  #cv-print .cv-entry-period {
+    font-size: 9.5pt;
+    white-space: nowrap;
+    color: #333 !important;
+  }
+
+  #cv-print .cv-entry-sub {
+    font-size: 9.5pt;
+    font-style: italic;
+    color: #333 !important;
+    margin: 0 0 3px;
+  }
+
+  #cv-print .cv-list {
+    margin: 2px 0 0;
+    padding-left: 16px;
+  }
+
+  #cv-print .cv-list li {
+    font-size: 10pt;
+    line-height: 1.3;
+    margin-bottom: 1px;
   }
 }

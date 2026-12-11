@@ -717,6 +717,108 @@
     }
   }
 
+  // ---------- Print-Only CV Document ----------
+  function renderCvPrint() {
+    const host = document.getElementById("cv-print");
+    if (!host) return;
+
+    const { profile, contact, experiences, education, skillCategories, languages, hobbies } = state;
+
+    const contacts = [];
+    if (contact.email) contacts.push(escapeHtml(contact.email));
+    if (contact.whatsappDisplay) contacts.push(escapeHtml(contact.whatsappDisplay));
+    if (contact.linkedinDisplay) contacts.push(escapeHtml(contact.linkedinDisplay));
+
+    const skillLines = (skillCategories || [])
+      .filter((cat) => (cat.items || []).length > 0)
+      .map(
+        (cat) =>
+          `<p class="cv-skill-line"><strong>${escapeHtml(cat.title)}:</strong> ${(cat.items || [])
+            .map((item) => escapeHtml(item))
+            .join(" &middot; ")}</p>`
+      )
+      .join("");
+
+    const expHtml = (experiences || [])
+      .map((exp) => {
+        const bullets = (exp.highlights || []).length
+          ? `<ul class="cv-list">${(exp.highlights || [])
+              .map((h) => `<li>${escapeHtml(h)}</li>`)
+              .join("")}</ul>`
+          : "";
+        return `
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <span class="cv-entry-title">${escapeHtml(exp.role)}</span>
+            ${exp.period ? `<span class="cv-entry-period">${escapeHtml(exp.period)}</span>` : ""}
+          </div>
+          ${exp.organization ? `<div class="cv-entry-sub">${escapeHtml(exp.organization)}</div>` : ""}
+          ${bullets}
+        </div>`;
+      })
+      .join("");
+
+    const eduHtml = (education || [])
+      .map(
+        (edu) => `
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <span class="cv-entry-title">${escapeHtml(edu.school)}</span>
+            ${edu.period ? `<span class="cv-entry-period">${escapeHtml(edu.period)}</span>` : ""}
+          </div>
+          ${edu.major ? `<div class="cv-entry-sub">${escapeHtml(edu.major)}</div>` : ""}
+          ${edu.description ? `<p class="cv-para">${escapeHtml(edu.description)}</p>` : ""}
+        </div>`
+      )
+      .join("");
+
+    const langHtml = (languages || []).length
+      ? `<ul class="cv-list">${languages
+          .map((l) => `<li><strong>${escapeHtml(l.name)}</strong> — ${escapeHtml(l.level)}</li>`)
+          .join("")}</ul>`
+      : "";
+
+    const hobbyHtml = (hobbies || []).length
+      ? `<p class="cv-para">${hobbies.map((h) => escapeHtml(h)).join(" &middot; ")}</p>`
+      : "";
+
+    host.innerHTML = `
+      <div class="cv-page">
+        <header class="cv-head">
+          <h1 class="cv-name">${escapeHtml(profile.name)}</h1>
+          ${profile.headline ? `<p class="cv-headline">${escapeHtml(profile.headline)}</p>` : ""}
+          ${contacts.length ? `<p class="cv-contacts">${contacts.join(' <span class="cv-sep">•</span> ')}</p>` : ""}
+        </header>
+
+        ${
+          profile.summary
+            ? `<section class="cv-section"><h2 class="cv-h2">Ringkasan Profesional</h2><p class="cv-para">${escapeHtml(
+                profile.summary
+              )}</p></section>`
+            : ""
+        }
+
+        ${skillLines ? `<section class="cv-section"><h2 class="cv-h2">Keahlian</h2>${skillLines}</section>` : ""}
+
+        ${
+          expHtml
+            ? `<section class="cv-section"><h2 class="cv-h2">Pengalaman &amp; Kegiatan</h2>${expHtml}</section>`
+            : ""
+        }
+
+        ${eduHtml ? `<section class="cv-section"><h2 class="cv-h2">Pendidikan</h2>${eduHtml}</section>` : ""}
+
+        ${langHtml ? `<section class="cv-section"><h2 class="cv-h2">Bahasa</h2>${langHtml}</section>` : ""}
+
+        ${
+          hobbyHtml
+            ? `<section class="cv-section"><h2 class="cv-h2">Hobi &amp; Minat</h2>${hobbyHtml}</section>`
+            : ""
+        }
+      </div>
+    `;
+  }
+
   // ---------- Scroll Reveal Observer ----------
   function setupScrollReveal() {
     if (revealObserver) revealObserver.disconnect();
@@ -754,6 +856,7 @@
     renderTargetRoles();
     renderProjects();
     renderContact();
+    renderCvPrint();
     setupScrollReveal();
   }
 
