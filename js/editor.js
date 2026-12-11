@@ -252,15 +252,9 @@
           </div>
         </div>
 
-        <div class="editor-row-2">
-          <div class="editor-field">
-            <label>Email</label>
-            <input type="email" class="editor-input" data-bind="contact.email" value="${esc(contact.email)}" />
-          </div>
-          <div class="editor-field">
-            <label>Kota Singkat (Di Kartu Profil)</label>
-            <input type="text" class="editor-input" data-bind="contact.cityShort" value="${esc(contact.cityShort)}" />
-          </div>
+        <div class="editor-field">
+          <label>Email</label>
+          <input type="email" class="editor-input" data-bind="contact.email" value="${esc(contact.email)}" />
         </div>
 
         <div class="editor-row-2">
@@ -272,11 +266,6 @@
             <label>LinkedIn (URL Lengkap)</label>
             <input type="url" class="editor-input" data-bind="contact.linkedinUrl" value="${esc(contact.linkedinUrl)}" />
           </div>
-        </div>
-
-        <div class="editor-field">
-          <label>Domisili Lengkap</label>
-          <input type="text" class="editor-input" data-bind="contact.domicile" value="${esc(contact.domicile)}" />
         </div>
 
         <div class="editor-field">

@@ -61,9 +61,8 @@ window.PORTFOLIO_DATA = {
     email: "muhirpan0990@gmail.com",
     linkedinDisplay: "linkedin.com/in/muhammad-irpan-882694257/",
     linkedinUrl: "https://www.linkedin.com/in/muhammad-irpan-882694257/",
-    domicile:
-      "Gg. Cinta Damai 17, Dadi Mulya, Kec. Samarinda Ulu, Kota Samarinda, Kalimantan Timur 75243",
-    cityShort: "Samarinda, Kalimantan Timur",
+    domicile: "",
+    cityShort: "",
     workPreference:
       "Kerja Jarak Jauh (Remote) maupun Penempatan Kantor di Samarinda dan sekitarnya",
     availability:

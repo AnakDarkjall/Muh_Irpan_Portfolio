@@ -1,0 +1,7 @@
+# Local agent/tooling state
+.kilo/
+
+# OS / editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store

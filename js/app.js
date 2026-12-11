@@ -306,16 +306,25 @@
     const cardName = document.getElementById("card-name");
     if (cardName) cardName.textContent = (profile.name || "").toUpperCase();
 
+    const locationText = String(contact.cityShort || contact.domicile || "").trim();
+
     const cardCity = document.getElementById("card-city");
-    if (cardCity) cardCity.textContent = contact.cityShort || contact.domicile || "";
+    if (cardCity) {
+      cardCity.textContent = locationText;
+      cardCity.style.display = locationText ? "" : "none";
+    }
 
     const backInfo = document.getElementById("card-back-info");
     if (backInfo) {
       backInfo.innerHTML = `
-        <div class="back-info-item">
-          <span>Domisili</span>
-          <strong>${escapeHtml(contact.cityShort || contact.domicile)}</strong>
-        </div>
+        ${
+          locationText
+            ? `<div class="back-info-item">
+                 <span>Domisili</span>
+                 <strong>${escapeHtml(locationText)}</strong>
+               </div>`
+            : ""
+        }
         <div class="back-info-item">
           <span>Email</span>
           <strong>${escapeHtml(contact.email)}</strong>
@@ -385,9 +394,11 @@
 
     const metaPills = document.getElementById("about-meta-pills");
     if (metaPills) {
-      metaPills.innerHTML = `
-        <span class="meta-pill"><strong>Domisili:</strong> ${escapeHtml(contact.domicile)}</span>
-      `;
+      const dom = String(contact.domicile || "").trim();
+      metaPills.innerHTML = dom
+        ? `<span class="meta-pill"><strong>Domisili:</strong> ${escapeHtml(dom)}</span>`
+        : "";
+      metaPills.style.display = dom ? "" : "none";
     }
 
     const workPref = document.getElementById("about-work-pref");
@@ -606,6 +617,7 @@
     if (!cardsEl) return;
 
     const { contact, profile } = state;
+    const domText = String(contact.domicile || "").trim();
     const waHref = buildWhatsAppUrl(
       contact.whatsappNumber,
       `Halo ${profile.name}, saya ingin terhubung melalui website portfolio Anda.`
@@ -665,7 +677,9 @@
         }
       </div>
 
-      <div class="contact-item-card reveal-item">
+      ${
+        domText
+          ? `<div class="contact-item-card reveal-item">
         <div class="contact-item-left">
           <div class="contact-icon-box" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
@@ -675,10 +689,12 @@
           </div>
           <div>
             <span class="contact-label">Domisili</span>
-            <span class="contact-value">${escapeHtml(contact.domicile)}</span>
+            <span class="contact-value">${escapeHtml(domText)}</span>
           </div>
         </div>
-      </div>
+      </div>`
+          : ""
+      }
     `;
 
     const copyBtn = document.getElementById("copy-email-btn");
