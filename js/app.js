@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "irpan_portfolio_custom_v1";
+  const STORAGE_KEY = "irpan_portfolio_custom_v2";
   const DEFAULT_DATA = deepClone(window.PORTFOLIO_DATA || {});
 
   let state = loadInitialData();
@@ -442,9 +442,16 @@
       if (items.length === 0) {
         expEl.innerHTML = `<div class="glass-card muted-text">Belum ada data pengalaman. Tambahkan melalui tombol Edit Portfolio.</div>`;
       } else {
+        let lastType = null;
         expEl.innerHTML = items
-          .map(
-            (exp, idx) => `
+          .map((exp, idx) => {
+            const typeLabel = String(exp.type || "").trim();
+            const groupHead =
+              typeLabel && typeLabel !== lastType
+                ? `<div class="exp-group-label mono-tag">${escapeHtml(typeLabel)}</div>`
+                : "";
+            lastType = typeLabel || lastType;
+            return groupHead + `
             <article class="exp-card reveal-item">
               <div class="exp-head">
                 <span class="exp-code">${escapeHtml(exp.code || `RIDE-0${idx + 1}`)}</span>
@@ -456,9 +463,13 @@
                 ${(exp.highlights || []).map((point) => `<li>${escapeHtml(point)}</li>`).join("")}
               </ul>
             </article>
-          `
-          )
+          `;
+          })
           .join("");
+        expEl.insertAdjacentHTML(
+          "beforeend",
+          `<p class="exp-note">Belum memiliki pengalaman kerja profesional formal. Seluruh kegiatan di atas adalah pengalaman organisasi dan aktivitas komunitas/proyek.</p>`
+        );
       }
     }
 
@@ -489,7 +500,7 @@
     const gridEl = document.getElementById("skill-cards-grid");
     if (!tabsEl || !gridEl) return;
 
-    const categories = state.skillCategories || [];
+    const categories = (state.skillCategories || []).filter((c) => !c.additional);
     const validIds = new Set(categories.map((c) => c.id));
     if (activeSkillFilter !== "all" && !validIds.has(activeSkillFilter)) {
       activeSkillFilter = "all";
@@ -540,6 +551,22 @@
     });
   }
 
+  function renderAdditionalSkills() {
+    const el = document.getElementById("additional-skills");
+    if (!el) return;
+    const extra = (state.skillCategories || []).filter((c) => c.additional);
+    el.innerHTML = extra
+      .map(
+        (cat) => `
+        <div class="glass-card reveal-item">
+          <div class="card-top-bar"><span class="mono-tag">${escapeHtml(cat.title)}</span><span class="card-dot"></span></div>
+          ${cat.subtitle ? `<p class="skill-card-sub">${escapeHtml(cat.subtitle)}</p>` : ""}
+          <div class="skill-chip-list">${(cat.items || []).map((i) => `<span class="skill-chip">${escapeHtml(i)}</span>`).join("")}</div>
+        </div>`
+      )
+      .join("");
+  }
+
   function renderTargetRoles() {
     const rolesEl = document.getElementById("roles-grid");
     if (!rolesEl) return;
@@ -561,6 +588,7 @@
                 <span class="role-cat">${escapeHtml(role.category || "Karier")}</span>
               </div>
               <h3 class="role-title">${escapeHtml(role.title)}</h3>
+              ${role.description ? `<p class="role-desc">${escapeHtml(role.description)}</p>` : ""}
             </div>
             <span class="role-cta">Diskusikan Posisi Ini &rarr;</span>
           </a>
@@ -605,6 +633,11 @@
                   ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="project-link">Buka Tautan Karya &nearr;</a>`
                   : ""
               }
+              ${(proj.links || [])
+                .map((l) => ({ label: l.label, url: sanitizeUrl(l.url) }))
+                .filter((l) => l.url)
+                .map((l) => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="project-link">${escapeHtml(l.label)} &darr;</a>`)
+                .join("")}
             </div>
           </article>
         `;
@@ -853,6 +886,7 @@
     renderAbout();
     renderExperienceAndEducation();
     renderSkills(false);
+    renderAdditionalSkills();
     renderTargetRoles();
     renderProjects();
     renderContact();

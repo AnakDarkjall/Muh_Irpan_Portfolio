@@ -2741,3 +2741,15 @@ body.fx-reduced .pulse-dot {
     margin-bottom: 1px;
   }
 }
+
+/* ===== Revisi profesional: grup pengalaman, deskripsi posisi, keterampilan tambahan ===== */
+.exp-group-label { margin: 18px 0 8px; color: var(--accent); letter-spacing: .08em; font-size: .78rem; }
+.exp-group-label:first-child { margin-top: 0; }
+.exp-note { margin-top: 16px; font-size: .88rem; color: var(--text-muted, #9aa0aa); border-left: 3px solid var(--accent); padding: 6px 12px; }
+.exp-edu-layout.exp-only { grid-template-columns: 1fr; }
+.role-desc { margin: 10px 0 0; font-size: .92rem; line-height: 1.55; color: var(--text-muted, #aab0ba); }
+.extra-skills { display: contents; }
+.extra-skills .glass-card .skill-card-sub { margin: 4px 0 10px; }
+.project-footer { flex-wrap: wrap; gap: 8px; }
+.project-footer .project-link { display: inline-block; margin-right: 12px; }
+#education .edu-stack { max-width: 640px; }
