@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curriculum Vitae — Muhammad Irpan</title>
+  <!-- Data sumber (sama seperti website portfolio) -->
+  <script src="data/portfolio-data.js"></script>
+  <style>
+    :root {
+      --ink: #14213d;
+      --heading: #0b1f3a;
+      --accent: #1d4ed8;
+      --line: #9aa4b2;
+      --table-border: #cfd6de;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9ecf1;
+      color: var(--ink);
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 10mm auto;
+      padding: 15mm 16mm;
+      background: #fff;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    /* ---------- Header ---------- */
+    .cv-header { overflow: hidden; }
+
+    .cv-photo {
+      float: right;
+      width: 108px;
+      height: 138px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid #d6dce4;
+      margin: 0 0 8px 16px;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: var(--heading);
+    }
+
+    .cv-headline {
+      margin: 6px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cv-contact { margin: 0; padding: 0; }
+
+    .cv-contact .row {
+      display: flex;
+      gap: 6px;
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+
+    .cv-contact .label {
+      font-weight: 700;
+      min-width: 74px;
+      color: var(--heading);
+    }
+
+    .cv-contact .sep { min-width: 8px; }
+
+    /* ---------- Sections ---------- */
+    .section { margin-top: 20px; }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--heading);
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .summary { margin: 0; text-align: justify; }
+
+    /* ---------- Experience ---------- */
+    .entry { margin-bottom: 14px; }
+
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-role {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .entry-org {
+      margin: 1px 0 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .entry-list { margin: 0; padding-left: 20px; }
+
+    .entry-list li { margin-bottom: 4px; }
+
+    /* ---------- Education ---------- */
+    .edu-school {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .edu-sub {
+      margin: 1px 0 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* ---------- Skills table ---------- */
+    table.skills {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.skills th,
+    table.skills td {
+      border: 1px solid var(--table-border);
+      padding: 8px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    table.skills thead th {
+      background: #eef1f5;
+      font-weight: 800;
+      color: var(--heading);
+      font-size: 12px;
+    }
+
+    table.skills td.kategori {
+      width: 30%;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* ---------- Footer (screen only; PDF uses its own footer) ---------- */
+    .cv-footer {
+      margin-top: 22px;
+      padding-top: 8px;
+      border-top: 1px solid var(--table-border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #6b7280;
+    }
+
+    body.is-pdf .cv-footer { display: none; }
+
+    /* ---------- Print ---------- */
+    @page { size: A4; margin: 14mm 16mm 16mm 16mm; }
+
+    @media print {
+      html, body { background: #fff; }
+      .page {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .section-skills { break-before: page; page-break-before: always; }
+      .entry, table.skills tr, .edu-school { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" id="cv-root">
+    <!-- Diisi oleh script di bawah dari data/portfolio-data.js -->
+  </div>
+
+  <script>
+    (function () {
+      var data = window.PORTFOLIO_DATA || {};
+      var profile = data.profile || {};
+      var contact = data.contact || {};
+      var root = document.getElementById("cv-root");
+
+      if (new URLSearchParams(window.location.search).get("pdf") === "1") {
+        document.body.classList.add("is-pdf");
+      }
+
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function link(url, text) {
+        if (!url) return esc(text);
+        return '<a href="' + esc(url) + '" style="color:inherit;text-decoration:none">' + esc(text) + "</a>";
+      }
+
+      var html = "";
+
+      // ---- Header ----
+      html += '<div class="cv-header">';
+      html += '<img class="cv-photo" src="' + esc(profile.photo || "assets/profile.jpg") + '" alt="Foto ' + esc(profile.name || "") + '" />';
+      html += '<h1 class="cv-name">' + esc(profile.name || "") + "</h1>";
+      html += '<div class="cv-headline">' + esc(profile.headline || "") + "</div>";
+      html += '<div class="cv-contact">';
+
+      var contactRows = [];
+      if (contact.whatsappDisplay) contactRows.push({ label: "WhatsApp", value: esc(contact.whatsappDisplay) });
+      if (contact.email) contactRows.push({ label: "Email", value: esc(contact.email) });
+      if (contact.linkedinUrl || contact.linkedinDisplay) {
+        contactRows.push({ label: "LinkedIn", value: link(contact.linkedinUrl, contact.linkedinDisplay || contact.linkedinUrl) });
+      }
+      if (contact.domicile) contactRows.push({ label: "Domisili", value: esc(contact.domicile) });
+      contactRows.forEach(function (r) {
+        html += '<div class="row"><span class="label">' + r.label + '</span><span class="sep">:</span><span>' + r.value + "</span></div>";
+      });
+      html += "</div></div>";
+
+      // ---- Ringkasan ----
+      html += '<section class="section">';
+      html += '<h2 class="section-title">Ringkasan Profesional</h2>';
+      html += '<p class="summary">' + esc(profile.summary || "") + "</p>";
+      html += "</section>";
+
+      // ---- Pengalaman ----
+      var exps = Array.isArray(data.experiences) ? data.experiences : [];
+      if (exps.length) {
+        html += '<section class="section">';
+        html += '<h2 class="section-title">Pengalaman Organisasi &amp; Aktivitas</h2>';
+        exps.forEach(function (e) {
+          html += '<div class="entry">';
+          html += '<h3 class="entry-role">' + esc(e.role || "") + "</h3>";
+          if (e.organization) html += '<div class="entry-org">' + esc(e.organization) + "</div>";
+          var pts = Array.isArray(e.highlights) ? e.highlights : [];
+          if (pts.length) {
+            html += '<ul class="entry-list">';
+            pts.forEach(function (p) { html += "<li>" + esc(p) + "</li>"; });
+            html += "</ul>";
+          }
+          html += "</div>";
+        });
+        html += "</section>";
+      }
+
+      // ---- Pendidikan ----
+      var edus = Array.isArray(data.education) ? data.education : [];
+      if (edus.length) {
+        html += '<section class="section">';
+        html += '<h2 class="section-title">Pendidikan</h2>';
+        edus.forEach(function (ed) {
+          html += '<div class="entry">';
+          html += '<h3 class="edu-school">' + esc(ed.school || "") + "</h3>";
+          var sub = ed.major ? "Jurusan / Peminatan: " + ed.major : (ed.period || "");
+          if (sub) html += '<div class="edu-sub">' + esc(sub) + "</div>";
+          html += "</div>";
+        });
+        html += "</section>";
+      }
+
+      // ---- Keterampilan & Preferensi Karier (tabel) ----
+      var cats = Array.isArray(data.skillCategories) ? data.skillCategories : [];
+      var langs = Array.isArray(data.languages) ? data.languages : [];
+      var hobbies = Array.isArray(data.hobbies) ? data.hobbies : [];
+      var roles = Array.isArray(data.targetRoles) ? data.targetRoles : [];
+
+      var rows = [];
+      cats.forEach(function (c) {
+        rows.push({ k: c.title || "Keahlian", v: (c.items || []).join(", ") });
+      });
+      if (langs.length) rows.push({ k: "Bahasa", v: langs.map(function (l) { return l.name + " (" + (l.level || "") + ")"; }).join(", ") });
+      if (hobbies.length) rows.push({ k: "Hobi & Minat", v: hobbies.join(", ") });
+      if (roles.length) rows.push({ k: "Target Posisi", v: roles.map(function (r) { return r.title; }).join(", ") });
+      if (contact.workPreference) rows.push({ k: "Preferensi Kerja", v: contact.workPreference });
+      if (contact.availability) rows.push({ k: "Ketersediaan", v: contact.availability });
+
+      html += '<section class="section section-skills">';
+      html += '<h2 class="section-title">Keterampilan &amp; Preferensi Karier</h2>';
+      html += '<table class="skills"><thead><tr><th>Kategori</th><th>Keterangan</th></tr></thead><tbody>';
+      rows.forEach(function (r) {
+        html += '<tr><td class="kategori">' + esc(r.k) + '</td><td>' + esc(r.v) + "</td></tr>";
+      });
+      html += "</tbody></table></section>";
+
+      // ---- Footer (screen only) ----
+      html += '<div class="cv-footer"><span>Curriculum Vitae — ' + esc(profile.name || "") + "</span><span>" + esc(contact.email || "") + "</span></div>";
+
+      root.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
